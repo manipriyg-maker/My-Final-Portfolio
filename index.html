@@ -176,10 +176,33 @@ html.show .ph b{animation:scrub 2.8s cubic-bezier(.2,.7,.2,1) 1.5s both}
 h2.rv,.sub.rv{--rf:translateY(22px)}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 .wa{background:#15803D}
+
+.pbar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:40;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--m),var(--c),var(--a));box-shadow:0 0 12px var(--c);pointer-events:none}
+.cglow{position:fixed;left:0;top:0;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .3s;background:radial-gradient(circle,rgba(61,123,255,.16),transparent 65%)}
+@media (pointer:coarse){.cglow{display:none}}
+.photo{translate:0 0;transition:translate .25s ease-out}
+.btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.7,.2,1),filter .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn:hover::after{transform:translateX(120%);transition:transform .8s ease}
+.card,.steps div{position:relative}
+.card::after,.steps div::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(61,123,255,.2),transparent 65%)}
+.card:hover::after,.steps div:hover::after{opacity:1}
+.badge i{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 8px #22C55E,0 0 0 0 rgba(34,197,94,.6)}100%{box-shadow:0 0 8px #22C55E,0 0 0 .7rem rgba(34,197,94,0)}}
+h2::after{content:"";display:block;height:4px;width:3.5rem;margin-top:.6rem;border-radius:99px;background:linear-gradient(90deg,var(--m),var(--c));box-shadow:0 0 14px var(--c);transition:width 1s cubic-bezier(.22,1,.36,1) .3s}
+.cta h2::after{margin-left:auto;margin-right:auto}
+h2.rv:not(.in)::after{width:0}
+.mq{overflow:hidden;margin:2.5rem 0 0;padding:1rem 0;border-block:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mt{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mt span{display:flex;align-items:center;gap:2.5rem;padding-right:2.5rem;font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,4vw,2.2rem);color:transparent;-webkit-text-stroke:1.5px var(--v);white-space:nowrap}
+.mt span::after{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mt,.badge i{animation:none}.btn::after{display:none}}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},30000)}}catch(e){}</script>
 </head>
 <body>
+<div class="pbar"></div><div class="cglow"></div>
 <div class="wrap">
   <header>
     <strong>Manipriy Ghosh</strong>
@@ -208,6 +231,8 @@ h2.rv,.sub.rv{--rf:translateY(22px)}
       <div class="ph"><b></b></div>
     </div>
 
+    <div class="mq" aria-hidden="true"><div class="mt"><span>Reels</span><span>YouTube videos</span><span>Caption videos</span><span>Motion graphics</span><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>CapCut</span><span>Reels</span><span>YouTube videos</span><span>Caption videos</span><span>Motion graphics</span><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>CapCut</span></div></div>
+
     <section id="services">
       <h2>What I edit</h2>
       <p class="sub">Send raw footage, get back a video that is ready to post.</p>
@@ -226,13 +251,9 @@ h2.rv,.sub.rv{--rf:translateY(22px)}
     </section>
 
     <section id="work">
-      <h2>Selected work</h2>
-      <p class="sub">New edits are being added. Message me for a sample in your niche.</p>
-      <div class="work" id="works">
-        <div class="reel" style="--p:var(--m)"><span>Reel edit</span><small>Coming soon</small></div>
-        <div class="reel" style="--p:var(--c)"><span>Caption video</span><small>Coming soon</small></div>
-        <div class="reel" style="--p:var(--v)"><span>Motion graphics</span><small>Coming soon</small></div>
-      </div>
+      <h2>My edits</h2>
+      <p class="sub">A few of my recent edits. Message me for a sample in your niche.</p>
+      <div class="work" id="works"><div class="item"><figure class="vid"><video controls playsinline preload="metadata" src="videos/e1.mp4#t=0.1"></video><figcaption>Car reel</figcaption></figure></div><div class="item"><figure class="vid"><video controls playsinline preload="metadata" src="videos/e2.mp4#t=0.1"></video><figcaption>Neon text edit</figcaption></figure></div><div class="item"><figure class="vid"><video controls playsinline preload="metadata" src="videos/e3.mp4#t=0.1"></video><figcaption>Caption reel</figcaption></figure></div><div class="item"><figure class="vid"><video controls playsinline preload="metadata" src="videos/e4.mp4#t=0.1"></video><figcaption>Before and after</figcaption></figure></div><div class="item"><figure class="vid"><video controls playsinline preload="metadata" src="videos/e5.mp4#t=0.1"></video><figcaption>Caption video</figcaption></figure></div><div class="item"><figure class="vid"><video controls playsinline preload="metadata" src="videos/e6.mp4#t=0.1"></video><figcaption>Title animation</figcaption></figure></div></div>
     </section>
 
     <section id="process">
@@ -300,6 +321,31 @@ document.querySelectorAll('section h2,.sub,.card,.tool,.steps div,.reel,.cta').f
   var k=Array.prototype.indexOf.call(el.parentNode.children,el);
   el.style.setProperty('--d',(k*0.1)+'s');el.classList.add('rv');io.observe(el);
 });
+})();
+</script>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+var bar=document.querySelector('.pbar'),ph=document.querySelector('.photo'),g=document.querySelector('.cglow'),tick=false,mx=0,my=0;
+function upd(){tick=false;var m=document.documentElement.scrollHeight-innerHeight;
+  if(bar)bar.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')';
+  if(ph&&!rm)ph.style.translate=(mx*14)+'px '+(my*14+Math.min(scrollY,600)*.08)+'px'}
+function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+if(fine&&!rm){
+  addEventListener('pointermove',function(e){
+    mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+    if(g){g.style.transform='translate('+(e.clientX-150)+'px,'+(e.clientY-150)+'px)';g.style.opacity=1}
+    var c=e.target.closest&&e.target.closest('.card,.steps div');
+    if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}
+    req()},{passive:true});
+  document.addEventListener('mouseleave',function(){if(g)g.style.opacity=0});
+  document.querySelectorAll('.btn').forEach(function(b){
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});
+    b.addEventListener('pointerleave',function(){b.style.transform=''});
+  });
+}
+req();
 })();
 </script>
 </body>
